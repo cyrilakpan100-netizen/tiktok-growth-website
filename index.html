@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikBoost</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090f;color:white;font-family:Arial,sans-serif}
+header{background:#171722;padding:22px;font-size:25px;font-weight:bold;color:#fe2c55}
+main{max-width:650px;margin:auto;padding:20px}
+h1{font-size:34px}
+p{color:#aaa;line-height:1.6}
+.card{background:#191923;padding:22px;margin:20px 0;border-radius:15px;border:1px solid #333}
+input,select{width:100%;padding:15px;margin:10px 0;background:#09090f;color:white;border:1px solid #444;border-radius:8px}
+button{width:100%;padding:15px;background:#fe2c55;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.stat{background:#292936;padding:18px;border-radius:10px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>🚀 TikBoost</header>
+<main>
+<h1>Grow Your TikTok!</h1>
+<p>Your creator growth dashboard. Manage campaigns and monitor your progress.</p>
+
+<div class="card">
+<h2>👤 TikTok Profile</h2>
+<input id="username" placeholder="Enter your TikTok username">
+<button onclick="connect()">Connect Profile</button>
+<p id="profile">No profile connected.</p>
+</div>
+
+<div class="card">
+<h2>📊 Your Statistics</h2>
+<div class="stat">Followers: --</div>
+<div class="stat">Likes: --</div>
+<div class="stat">Following: --</div>
+<div class="stat">Engagement: --</div>
+<p>Live statistics require an authorized TikTok connection.</p>
+</div>
+
+<div class="card">
+<h2>🚀 Create Campaign</h2>
+<input id="campaign" placeholder="Campaign name">
+<select id="goal">
+<option>Profile Growth</option>
+<option>Video Engagement</option>
+<option>Content Reach</option>
+</select>
+<button onclick="createCampaign()">Start Campaign</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>📈 My Campaigns</h2>
+<div id="list">No campaigns yet.</div>
+</div>
+
+<div class="card">
+<h2>💡 Growth Tips</h2>
+<p>✓ Post quality videos.</p>
+<p>✓ Use relevant hashtags.</p>
+<p>✓ Engage with your audience.</p>
+<p>✓ Post consistently.</p>
+</div>
+</main>
+<footer>TikBoost © 2026</footer>
+
+<script>
+function connect(){
+let u=document.getElementById("username").value.trim();
+if(!u){alert("Enter your username");return;}
+document.getElementById("profile").textContent="Username saved: "+u;
+}
+function createCampaign(){
+let n=document.getElementById("campaign").value.trim();
+let g=document.getElementById("goal").value;
+if(!n){alert("Enter campaign name");return;}
+let item=document.createElement("p");
+item.textContent=n+" - "+g+" (Demo)";
+document.getElementById("list").appendChild(item);
+document.getElementById("message").textContent="Campaign created!";
+document.getElementById("campaign").value="";
+}
+</script>
+</body>
+</html>
